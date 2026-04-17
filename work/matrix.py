@@ -2,35 +2,41 @@
  "cells": [
   {
    "cell_type": "code",
-   "execution_count": 3,
-   "id": "6ffa863d-5106-45a6-95bf-ceb99f825fab",
+   "execution_count": 12,
+   "id": "bc0c09fb-1ca6-4be5-9fdc-1e820b60774c",
    "metadata": {},
-   "outputs": [
-    {
-     "name": "stdout",
-     "output_type": "stream",
-     "text": [
-      "[[1, 3, 5], [2, 4, 6]]\n"
-     ]
-    }
-   ],
+   "outputs": [],
    "source": [
     "def transpor_matriz(matriz):\n",
     "    linhas = len(matriz)\n",
     "    colunas = len(matriz[0])\n",
+    "    \n",
     "    transposta = [[0 for _ in range(linhas)] for _ in range(colunas)]\n",
-    "\n",
+    "    \n",
     "    for i in range(linhas):\n",
     "        for j in range(colunas):\n",
     "            transposta[j][i] = matriz[i][j]\n",
-    "\n",
+    "            \n",
     "    return transposta\n",
     "\n",
-    "def multi_matriz(mulmatriz):\n",
-    "    \n",
+    "def multiplicar_matrizes(A, B):\n",
+    "    linhas_A = len(A)\n",
+    "    colunas_A = len(A[0])\n",
+    "    linhas_B = len(B)\n",
+    "    colunas_B = len(B[0])\n",
     "\n",
-    "m = [[1, 2], [3, 4], [5, 6]]\n",
-    "print(transpor_matriz(m))"
+    "    if colunas_A != linhas_B:\n",
+    "        print(\"Erro: O número de colunas de A deve ser igual ao de linhas de B!\")\n",
+    "        return None\n",
+    "\n",
+    "    resultante = [[0 for _ in range(colunas_B)] for _ in range(linhas_A)]\n",
+    "\n",
+    "    for i in range (linhas_A):\n",
+    "        for j in range (colunas_B):\n",
+    "            for k in range (colunas_A):\n",
+    "                resultante[i][j] += A[i][k] * B[k][j]\n",
+    "\n",
+    "    return resultante"
    ]
   }
  ],
